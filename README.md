@@ -1,0 +1,58 @@
+# Credit Card Fraud Detection
+
+## Problem Statement
+The problem statement chosen for this project is to predict fraudulent credit card transactions using machine learning models.
+
+In this project, we will analyze customer-level data that has been collected and analyzed during a research collaboration between Worldline and the Machine Learning Group. 
+
+The dataset is taken from the [Kaggle Website](https://www.kaggle.com/mlg-ulb/creditcardfraud), and it has a total of **284,807 transactions**, out of which **492 are fraudulent**. Since the dataset is highly imbalanced, it needs to be handled before model building.
+
+## Business Problem Overview
+For many banks, retaining highly profitable customers is the number one business goal. Banking fraud, however, poses a significant threat to this goal for different banks. In terms of substantial financial losses, trust and credibility, this is a concerning issue to both banks and customers alike.
+
+It has been estimated by the [Nilson Report](https://nilsonreport.com/upload/content_promo/The_Nilson_Report_Issue_1164.pdf) that by 2020, banking frauds would account for **$30 billion worldwide**. With the rise in digital payment channels, the number of fraudulent transactions is also increasing in new and different ways. 
+
+In the banking industry, credit card fraud detection using machine learning is not just a trend but a **necessity** for proactive monitoring and fraud prevention. Machine learning helps institutions reduce:
+- Time-consuming manual reviews  
+- Costly chargebacks and fees  
+- Denials of legitimate transactions  
+
+## Understanding and Defining Fraud
+Credit card fraud is any dishonest act or behavior to obtain information without the proper authorization from the account holder for financial gain.  
+
+Among different types of fraud, **skimming** is the most common one, which involves duplicating information located on the magnetic strip of the card. Other ways include:
+- Manipulation/alteration of genuine cards  
+- Creation of counterfeit cards  
+- Stolen/lost credit cards  
+- Fraudulent telemarketing  
+
+## Data Dictionary
+The dataset can be downloaded using this [link](https://www.kaggle.com/mlg-ulb/creditcardfraud).  
+
+The dataset includes credit card transactions made by European cardholders over a period of two days in September 2013. Out of a total of **284,807 transactions**, **492 were fraudulent**. This dataset is highly unbalanced, with the positive class (frauds) accounting for **0.172% of the total transactions**.  
+
+The dataset has also been transformed using **Principal Component Analysis (PCA)** to maintain confidentiality. Apart from `time` and `amount`, all the other features (`V1, V2, ..., V28`) are the principal components obtained using PCA.  
+- **time** → seconds elapsed between the first transaction in the dataset and subsequent transactions  
+- **amount** → transaction amount  
+- **class** → target variable (1 = fraud, 0 = non-fraud)  
+
+## Project Pipeline
+The project pipeline can be summarized in the following steps:
+
+1. **Data Understanding:**  
+   Load the data and understand the features present in it. This helps select the features for the final model.  
+
+2. **Exploratory Data Analysis (EDA):**  
+   Perform univariate and bivariate analyses of the data, followed by feature transformations if necessary.  
+   Since Gaussian variables are used, Z-scaling is not required. However, check for skewness and mitigate it if necessary.  
+
+3. **Train/Test Split:**  
+   Perform a train/test split to evaluate performance on unseen data. Use **k-fold cross-validation** with an appropriate `k` so that the minority class is represented correctly in test folds.  
+
+4. **Model Building & Hyperparameter Tuning:**  
+   Train different models and fine-tune hyperparameters.  
+   Try different sampling techniques (SMOTE, undersampling, oversampling) to address class imbalance.  
+
+5. **Model Evaluation:**  
+   Since the dataset is imbalanced, correctly identifying fraudulent transactions is more important than predicting non-fraudulent ones.  
+   Choose evaluation metrics like **Precision, Recall, F1-Score, and ROC-AUC** that reflect this business goal.  
